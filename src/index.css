@@ -15,6 +15,13 @@ body {
   color: #f0e6d2;
 }
 
+/* easter egg: baron buff turns the gold into baron purple */
+body.baron {
+  --color-gold: #b45ce6;
+  --color-gold-dark: #5b2a7a;
+  transition: all 0.5s;
+}
+
 /* gold text selection instead of the default blue */
 ::selection {
   background: #c8aa6e;
