@@ -1,7 +1,8 @@
 // simple svg radar chart, values are from 0 to 10
-function RadarChart({ labels, series, size = 220 }) {
+function RadarChart({ labels, series, size = 260 }) {
   const center = size / 2
-  const radius = size / 2 - 30
+  // leave room around the chart so the labels are not cut
+  const radius = size / 2 - 60
 
   // position of a point on the chart
   function point(index, value) {
@@ -13,7 +14,7 @@ function RadarChart({ labels, series, size = 220 }) {
   const rings = [2.5, 5, 7.5, 10]
 
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
       {/* background rings */}
       {rings.map((ring) => (
         <polygon
@@ -42,7 +43,7 @@ function RadarChart({ labels, series, size = 220 }) {
       ))}
       {/* labels */}
       {labels.map((label, i) => {
-        const [x, y] = point(i, 12.5)
+        const [x, y] = point(i, 13.5)
         return (
           <text key={label} x={x} y={y} fill="#c8aa6e" fontSize="11" textAnchor="middle" dominantBaseline="middle">
             {label}

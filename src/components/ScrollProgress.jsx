@@ -13,7 +13,12 @@ function ScrollProgress() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return <div className="fixed left-0 top-0 z-50 h-0.5 bg-gold" style={{ width: progress + '%' }} />
+  // vertical bar on the right side of the screen
+  return (
+    <div className="fixed right-0 top-0 z-50 hidden h-screen w-1.5 bg-white/10 md:block">
+      <div className="w-full bg-gold shadow-[0_0_12px_#c8aa6e]" style={{ height: progress + '%' }} />
+    </div>
+  )
 }
 
 export default ScrollProgress
