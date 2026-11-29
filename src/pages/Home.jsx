@@ -40,7 +40,7 @@ function Home() {
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 md:px-8">
           <p className="mb-4 text-xs uppercase tracking-[0.5em] text-gold">The League of Legends Wiki</p>
-          <h1 className="font-display text-6xl font-black leading-none text-cream md:text-9xl">
+          <h1 className="font-display text-5xl font-black leading-none text-cream sm:text-6xl md:text-9xl">
             <ScrambleText text="WELCOME," />
             <br />
             <ScrambleText text="SUMMONER" className="text-gold" />
@@ -64,7 +64,7 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
           <div className="relative mx-auto w-full max-w-7xl px-4 md:px-8">
             <p className="font-display text-gold">0{i + 1}</p>
-            <h2 className="mt-2 font-display text-5xl font-black text-cream md:text-8xl">
+            <h2 className="mt-2 break-words font-display text-4xl font-black text-cream sm:text-6xl md:text-8xl">
               <ScrambleText text={s.title.toUpperCase()} />
             </h2>
             <p className="mt-4 max-w-md text-cream/70">{s.text}</p>

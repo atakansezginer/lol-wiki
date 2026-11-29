@@ -55,7 +55,7 @@ function ChampionDetail() {
           </Link>
           <p className="mt-6 text-xs uppercase tracking-[0.4em] text-gold">{champ.tags.join(' · ')}</p>
           <div className="flex items-center gap-4">
-            <h1 className="font-display text-6xl font-black text-cream md:text-9xl">
+            <h1 className="break-words font-display text-5xl font-black text-cream sm:text-6xl md:text-9xl">
               <ScrambleText text={champ.name.toUpperCase()} />
             </h1>
             <FavoriteButton id={champ.id} className="text-4xl" />
@@ -65,7 +65,8 @@ function ChampionDetail() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-16 px-4 py-16 md:px-8 lg:grid-cols-3">
+      {/* min-w-0 stops the long skin row from stretching the grid */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-4 py-16 md:px-8 lg:grid-cols-3 [&>*]:min-w-0">
         {/* lore */}
         <section className="lg:col-span-2">
           <h2 className="mb-4 font-display text-3xl text-gold">Lore</h2>
