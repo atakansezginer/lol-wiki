@@ -4,6 +4,7 @@ import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import ScrollProgress from './ScrollProgress.jsx'
 import CustomCursor from './CustomCursor.jsx'
+import KonamiSecret from './KonamiSecret.jsx'
 
 // shared frame for every page
 function Layout() {
@@ -18,6 +19,7 @@ function Layout() {
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
       <CustomCursor />
+      <KonamiSecret />
       <Navbar />
       <main className="flex-1">
         <Outlet />
