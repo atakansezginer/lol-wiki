@@ -7,6 +7,7 @@ const links = [
   { to: '/items', label: 'Items' },
   { to: '/runes', label: 'Runes' },
   { to: '/spells', label: 'Spells' },
+  { to: '/lock-in', label: 'Lock In' },
 ]
 
 function Navbar() {
