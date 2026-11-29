@@ -13,6 +13,7 @@ const Spells = lazy(() => import('./pages/Spells.jsx'))
 const Favorites = lazy(() => import('./pages/Favorites.jsx'))
 const LockIn = lazy(() => import('./pages/LockIn.jsx'))
 const Compare = lazy(() => import('./pages/Compare.jsx'))
+const Guess = lazy(() => import('./pages/Guess.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/lock-in" element={<LockIn />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/guess" element={<Guess />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
