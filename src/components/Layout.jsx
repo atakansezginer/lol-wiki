@@ -5,6 +5,7 @@ import Footer from './Footer.jsx'
 import ScrollProgress from './ScrollProgress.jsx'
 import CustomCursor from './CustomCursor.jsx'
 import KonamiSecret from './KonamiSecret.jsx'
+import MiniTeemo from './MiniTeemo.jsx'
 
 // shared frame for every page
 function Layout() {
@@ -20,6 +21,7 @@ function Layout() {
       <ScrollProgress />
       <CustomCursor />
       <KonamiSecret />
+      <MiniTeemo />
       <Navbar />
       <main className="flex-1">
         <Outlet />

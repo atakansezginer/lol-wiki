@@ -15,6 +15,12 @@ body {
   color: #f0e6d2;
 }
 
+/* region themes picked in the footer */
+html.theme-piltover { --color-gold: #0ac8b9; --color-gold-dark: #005a82; }
+html.theme-noxus { --color-gold: #d13639; --color-gold-dark: #6b1a1c; }
+html.theme-ionia { --color-gold: #e88bb4; --color-gold-dark: #7a3a5a; }
+html.theme-shadow { --color-gold: #3fd8a0; --color-gold-dark: #1a5a44; }
+
 /* easter egg: baron buff turns the gold into baron purple */
 body.baron {
   --color-gold: #b45ce6;

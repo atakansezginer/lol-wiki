@@ -139,6 +139,12 @@ function LockIn() {
 
         {!locked ? (
           <>
+            {/* short explanation of this page */}
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-cream/60">
+              This is a copy of the champion select screen you see before every match. You have 30 seconds: pick a champion
+              to hear their in-game sound, then press <b className="text-gold">LOCK IN</b> to hear their voice line and see a quick profile.
+              If time runs out, a champion is picked for you. A fun way to discover new champions.
+            </p>
             <div className="my-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <input
                 value={search}
