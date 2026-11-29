@@ -59,7 +59,9 @@ function Home() {
 
       {/* stacking sections */}
       {sections.map((s, i) => (
-        <section key={s.to} className="sticky top-0 flex h-screen items-center overflow-hidden border-t border-gold/30 bg-black">
+        // stacking effect only on bigger screens, on phones the sections just follow each other
+        <section key={s.to} className="relative flex min-h-[70vh] items-center overflow-hidden border-t border-gold/30 bg-black py-16 md:sticky md:top-0 md:h-screen">
+
           <img src={img.splash(s.splash)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
           <div className="relative mx-auto w-full max-w-7xl px-4 md:px-8">
