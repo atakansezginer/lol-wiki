@@ -17,15 +17,15 @@ const BLUR = {
 // lol ranked tiers, minimum score for each one
 const RANKS = [
   { name: 'Iron', min: 0, color: '#6b5b55' },
-  { name: 'Bronze', min: 4, color: '#a0715e' },
-  { name: 'Silver', min: 10, color: '#a5b0b8' },
-  { name: 'Gold', min: 18, color: '#d9a74a' },
-  { name: 'Platinum', min: 28, color: '#4fa69b' },
-  { name: 'Emerald', min: 40, color: '#2dbb74' },
-  { name: 'Diamond', min: 55, color: '#7f8cff' },
-  { name: 'Master', min: 72, color: '#b45ce6' },
-  { name: 'Grandmaster', min: 90, color: '#e0484f' },
-  { name: 'Challenger', min: 110, color: '#f4d58d' },
+  { name: 'Bronze', min: 2, color: '#a0715e' },
+  { name: 'Silver', min: 4, color: '#a5b0b8' },
+  { name: 'Gold', min: 6, color: '#d9a74a' },
+  { name: 'Platinum', min: 9, color: '#4fa69b' },
+  { name: 'Emerald', min: 12, color: '#2dbb74' },
+  { name: 'Diamond', min: 15, color: '#7f8cff' },
+  { name: 'Master', min: 19, color: '#b45ce6' },
+  { name: 'Grandmaster', min: 23, color: '#e0484f' },
+  { name: 'Challenger', min: 28, color: '#f4d58d' },
 ]
 
 function getRank(score) {
