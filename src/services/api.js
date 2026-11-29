@@ -57,6 +57,13 @@ export async function getSummonerSpells() {
   return Object.values(json.data).filter((spell) => spell.modes.includes('CLASSIC'))
 }
 
+// champion sounds come from CommunityDragon (Data Dragon has no audio)
+const CDRAGON = 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1'
+export const sound = {
+  pick: (key) => `${CDRAGON}/champion-sfx-audios/${key}.ogg`,
+  voice: (key) => `${CDRAGON}/champion-choose-vo/${key}.ogg`,
+}
+
 // image helpers
 export const img = {
   champIcon: (v, file) => `${BASE}/cdn/${v}/img/champion/${file}`,

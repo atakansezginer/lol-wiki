@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import useFetch from '../hooks/useFetch'
 import useVersion from '../hooks/useVersion'
-import { getChampions, img } from '../services/api'
+import { getChampions, img, sound as champSound } from '../services/api'
 import { playLockIn, playSelect, playTick, setMuted } from '../services/sound'
 import Loader from '../components/Loader.jsx'
 import ErrorBox from '../components/ErrorBox.jsx'
@@ -25,6 +25,21 @@ function LockIn() {
   const [role, setRole] = useState('All')
   const [sound, setSound] = useState(true)
   const timer = useRef(null)
+  const audio = useRef(null)
+
+  // plays a real champion sound, stops the one before it
+  function playClip(url, fallback) {
+    if (!sound) return
+    if (audio.current) audio.current.pause()
+    audio.current = new Audio(url)
+    audio.current.volume = 0.6
+    audio.current.play().catch(() => fallback && fallback())
+  }
+
+  // stop sounds when leaving the page
+  useEffect(() => {
+    return () => audio.current && audio.current.pause()
+  }, [])
 
   const filtered = useMemo(() => {
     if (!champions) return []
@@ -59,7 +74,8 @@ function LockIn() {
 
   function choose(champ) {
     if (locked) return
-    playSelect()
+    // in-game pick sound, falls back to my synth click if it can not load
+    playClip(champSound.pick(champ.key), playSelect)
     setSelected(champ)
   }
 
@@ -69,6 +85,8 @@ function LockIn() {
     setSelected(champ)
     setLocked(true)
     playLockIn()
+    // the champion says their pick line
+    playClip(champSound.voice(champ.key))
   }
 
   function reset() {
