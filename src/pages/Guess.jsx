@@ -8,8 +8,11 @@ import ErrorBox from '../components/ErrorBox.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 
 // blur for each try, every wrong answer makes the picture clearer
-const BLUR = [36, 22, 12, 5]
-const MAX_TRIES = BLUR.length
+// casual has 4 options so it only gets 2 tries, otherwise you could never lose
+const BLUR = {
+  choice: [36, 14],
+  type: [36, 22, 12, 5],
+}
 
 // lol ranked tiers, minimum score for each one
 const RANKS = [
@@ -57,6 +60,9 @@ function Guess() {
   const [name, setName] = useState('')
   const [saved, setSaved] = useState(false)
 
+  const blurSteps = BLUR[mode] || BLUR.type
+  const maxTries = blurSteps.length
+
   function newRound() {
     const pick = champions[Math.floor(Math.random() * champions.length)]
     const others = shuffle(champions.filter((c) => c.id !== pick.id)).slice(0, 3)
@@ -87,14 +93,14 @@ function Guess() {
     if (status !== 'playing' || !champ) return
     if (champ.id === answer.id) {
       playCorrect()
-      setScore(score + (MAX_TRIES - wrong.length))
+      setScore(score + (maxTries - wrong.length))
       setStreak(streak + 1)
       setStatus('won')
     } else {
       playWrong()
       const nextWrong = [...wrong, champ.id]
       setWrong(nextWrong)
-      if (nextWrong.length >= MAX_TRIES) setStatus('over')
+      if (nextWrong.length >= maxTries) setStatus('over')
     }
     setTyped('')
   }
@@ -118,7 +124,7 @@ function Guess() {
   if (error) return <ErrorBox message={error} />
 
   const rank = getRank(score)
-  const blur = status === 'playing' ? BLUR[wrong.length] : 0
+  const blur = status === 'playing' ? blurSteps[wrong.length] : 0
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-20 pt-32 md:px-8">
@@ -153,7 +159,7 @@ function Guess() {
                 Best <b className="text-gold">{best}</b>
               </span>
               <span>
-                Tries left <b className="text-gold">{MAX_TRIES - wrong.length}</b>
+                Tries left <b className="text-gold">{maxTries - wrong.length}</b>
               </span>
             </div>
 
