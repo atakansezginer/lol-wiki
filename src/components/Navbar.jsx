@@ -41,7 +41,7 @@ function Navbar() {
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-black/60 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
         <Link to="/" className="font-display text-lg font-black tracking-widest text-cream" onClick={onLogoClick}>
-          RUNETERRA <span className="text-gold">CODEX</span>
+          LoL<span className="text-gold">pedia</span>
           {baron && <span className="ml-3 align-middle text-[10px] tracking-[0.3em] text-gold">BARON BUFF</span>}
         </Link>
 
