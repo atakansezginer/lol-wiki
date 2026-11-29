@@ -11,6 +11,7 @@ const Items = lazy(() => import('./pages/Items.jsx'))
 const Runes = lazy(() => import('./pages/Runes.jsx'))
 const Spells = lazy(() => import('./pages/Spells.jsx'))
 const Favorites = lazy(() => import('./pages/Favorites.jsx'))
+const LockIn = lazy(() => import('./pages/LockIn.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
           <Route path="/runes" element={<Runes />} />
           <Route path="/spells" element={<Spells />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/lock-in" element={<LockIn />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
