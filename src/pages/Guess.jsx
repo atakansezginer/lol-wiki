@@ -86,6 +86,8 @@ function Guess() {
     if (score > best) {
       setBest(score)
       localStorage.setItem('bestScore', score)
+      // tell the theme picker, new themes may be unlocked
+      window.dispatchEvent(new Event('bestscore'))
     }
   }, [score, best])
 

@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import useFetch from '../hooks/useFetch'
-import { getChampions, img } from '../services/api'
+import { getChampions } from '../services/api'
 import ScrambleText from '../components/ScrambleText.jsx'
+import ChampionArt from '../components/ChampionArt.jsx'
 
 // sections that stack on top of each other while scrolling
 const sections = [
@@ -26,7 +27,7 @@ function Home() {
       {/* hero */}
       <section className="relative flex h-screen items-end overflow-hidden">
         {hero && (
-          <img src={img.splash(hero.id)} alt={hero.name} className="animate-rise absolute inset-0 h-full w-full object-cover object-top" />
+          <ChampionArt id={hero.id} alt={hero.name} className="animate-rise absolute inset-0 h-full w-full object-cover object-top" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30" />
 
@@ -62,7 +63,7 @@ function Home() {
         // stacking effect only on bigger screens, on phones the sections just follow each other
         <section key={s.to} className="relative flex min-h-[70vh] items-center overflow-hidden border-t border-gold/30 bg-black py-16 md:sticky md:top-0 md:h-screen">
 
-          <img src={img.splash(s.splash)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+          <ChampionArt id={s.splash} className="absolute inset-0 h-full w-full object-cover object-top opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
           <div className="relative mx-auto w-full max-w-7xl px-4 md:px-8">
             <p className="font-display text-gold">0{i + 1}</p>
