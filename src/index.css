@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #c8aa6e;
+  --color-gold-dark: #785a28;
+  --color-ink: #010a13;
+  --color-panel: #0a1428;
+  --color-cream: #f0e6d2;
+  --font-display: "Cinzel", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  background: #000;
+  color: #f0e6d2;
+}
+
+/* hide the normal cursor on devices that have a mouse, we draw our own */
+@media (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* giant moving text on the home page */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* small fade + rise used when cards appear */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise 0.6s ease both;
+}
+
+/* lock in flash */
+@keyframes flash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-flash {
+  animation: flash 0.9s ease-out forwards;
+}
+
+/* item descriptions from the API come with tags like <stats> */
+.item-desc stats, .item-desc attention { color: #c8aa6e; font-weight: 500; }
+.item-desc passive, .item-desc active { color: #f0e6d2; font-weight: 700; }
