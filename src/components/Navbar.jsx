@@ -9,6 +9,7 @@ const links = [
   { to: '/spells', label: 'Spells' },
   { to: '/lock-in', label: 'Lock In' },
   { to: '/compare', label: 'Compare' },
+  { to: '/guess', label: 'Guess' },
 ]
 
 function Navbar() {
