@@ -8,9 +8,9 @@ import './index.css'
 // a little message for anyone who opens the console
 console.log(
   '%cWELCOME, SUMMONER',
-  'color:#c8aa6e;font-size:28px;font-weight:bold;font-family:serif;text-shadow:0 0 8px #000'
+  'color:#c8aa6e;background:#010a13;padding:8px 16px;font-size:28px;font-weight:bold;font-family:serif'
 )
-console.log('%cSecrets: try the Konami code, click the logo 5 times, or star champions really fast.', 'color:#f0e6d2;font-size:13px')
+console.log('%cSecrets: try the Konami code, click the logo 5 times, or star champions really fast.', 'color:#c8aa6e;background:#010a13;padding:4px 8px;font-size:12px')
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

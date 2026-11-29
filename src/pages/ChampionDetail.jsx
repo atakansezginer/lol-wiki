@@ -7,6 +7,7 @@ import Loader from '../components/Loader.jsx'
 import ErrorBox from '../components/ErrorBox.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import ScrambleText from '../components/ScrambleText.jsx'
+import ChampionArt from '../components/ChampionArt.jsx'
 
 // ability descriptions come with small html tags, strip them for plain text
 function clean(text) {
@@ -42,9 +43,10 @@ function ChampionDetail() {
     <div>
       {/* splash header, changes with the selected skin */}
       <section className="relative flex h-[85vh] items-end overflow-hidden">
-        <img
+        <ChampionArt
           key={currentSkin.num}
-          src={img.splash(champ.id, currentSkin.num)}
+          id={champ.id}
+          num={currentSkin.num}
           alt={currentSkin.name}
           className="animate-rise absolute inset-0 h-full w-full object-cover object-top"
         />
