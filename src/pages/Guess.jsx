@@ -25,7 +25,7 @@ const RANKS = [
   { name: 'Challenger', min: 110, color: '#f4d58d' },
 ]
 
-export function getRank(score) {
+function getRank(score) {
   return [...RANKS].reverse().find((r) => score >= r.min)
 }
 
