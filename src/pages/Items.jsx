@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import useFetch from '../hooks/useFetch'
 import useVersion from '../hooks/useVersion'
 import { getItems, img } from '../services/api'
@@ -9,6 +9,7 @@ import SearchBar from '../components/SearchBar.jsx'
 import FilterChips from '../components/FilterChips.jsx'
 import LoadMore from '../components/LoadMore.jsx'
 import Modal from '../components/Modal.jsx'
+import BuildBar from '../components/BuildBar.jsx'
 
 // friendly names for the api tags
 const CATEGORIES = {
@@ -32,6 +33,33 @@ function Items() {
   const [sort, setSort] = useState('gold-desc')
   const [shown, setShown] = useState(PAGE_SIZE)
   const [selected, setSelected] = useState(null)
+  // the build is saved as item ids so it stays after a refresh
+  const [buildIds, setBuildIds] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('itemBuild')) || []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('itemBuild', JSON.stringify(buildIds))
+  }, [buildIds])
+
+  const build = useMemo(() => {
+    if (!items) return []
+    return buildIds.map((id) => items.find((item) => item.id === id)).filter(Boolean)
+  }, [items, buildIds])
+
+  function addToBuild(item) {
+    if (buildIds.length >= 6) return
+    setBuildIds([...buildIds, item.id])
+    setSelected(null)
+  }
+
+  function removeFromBuild(index) {
+    setBuildIds(buildIds.filter((_, i) => i !== index))
+  }
 
   const filtered = useMemo(() => {
     if (!items) return []
@@ -46,7 +74,7 @@ function Items() {
   if (error) return <ErrorBox message={error} />
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-20 pt-32 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-40 pt-32 md:px-8">
       <PageHeader kicker={`${items.length} items in the shop`} title="ITEMS" text="Click an item to see its full stats and what it builds into." />
 
       <div className="mb-10 flex flex-col gap-6">
@@ -124,8 +152,17 @@ function Items() {
               </div>
             </div>
           )}
+          <button
+            onClick={() => addToBuild(selected)}
+            disabled={buildIds.length >= 6}
+            className="mt-6 w-full bg-gold py-3 font-display tracking-widest text-black hover:bg-cream disabled:opacity-40"
+          >
+            {buildIds.length >= 6 ? 'BUILD IS FULL (6/6)' : `ADD TO BUILD (${buildIds.length}/6)`}
+          </button>
         </Modal>
       )}
+
+      <BuildBar build={build} version={version} onRemove={removeFromBuild} onClear={() => setBuildIds([])} />
     </div>
   )
 }
