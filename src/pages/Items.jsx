@@ -70,8 +70,8 @@ function Items() {
     return list.sort((a, b) => (sort === 'gold-desc' ? b.gold.total - a.gold.total : sort === 'gold-asc' ? a.gold.total - b.gold.total : a.name.localeCompare(b.name)))
   }, [items, search, category, sort])
 
-  if (loading || !version) return <Loader text="Opening the shop..." />
   if (error) return <ErrorBox message={error} />
+  if (loading || !version) return <Loader text="Opening the shop..." />
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-40 pt-32 md:px-8">

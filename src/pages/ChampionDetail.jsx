@@ -23,8 +23,8 @@ function ChampionDetail() {
   const [skin, setSkin] = useState(0)
   const [ability, setAbility] = useState('P')
 
-  if (loading || !version) return <Loader text="Reading the archives..." />
   if (error) return <ErrorBox message={error} />
+  if (loading || !version) return <Loader text="Reading the archives..." />
 
   const currentSkin = champ.skins[skin]
   const abilities = [

@@ -100,8 +100,8 @@ function LockIn() {
     setTimeout(() => navigate(`/champions/${selected.id}`), 700)
   }
 
-  if (loading || !version) return <Loader text="Entering champion select..." />
   if (error) return <ErrorBox message={error} />
+  if (loading || !version) return <Loader text="Entering champion select..." />
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-ink pt-20">

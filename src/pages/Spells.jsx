@@ -12,8 +12,8 @@ function Spells() {
   const { data: spells, loading, error } = useFetch(getSummonerSpells, [])
   const [search, setSearch] = useState('')
 
-  if (loading || !version) return <Loader text="Charging spells..." />
   if (error) return <ErrorBox message={error} />
+  if (loading || !version) return <Loader text="Charging spells..." />
 
   const filtered = spells
     .filter((s) => s.name.toLowerCase().includes(search.toLowerCase()))

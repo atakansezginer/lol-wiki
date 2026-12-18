@@ -2,7 +2,7 @@
 const BASE = 'https://ddragon.leagueoflegends.com'
 const LANG = 'en_US'
 
-let cachedVersion = null
+let versionRequest = null
 
 async function getJson(url) {
   const res = await fetch(url)
@@ -11,11 +11,16 @@ async function getJson(url) {
 }
 
 // latest patch number, e.g. "16.23.1"
-export async function getLatestVersion() {
-  if (cachedVersion) return cachedVersion
-  const versions = await getJson(BASE + '/api/versions.json')
-  cachedVersion = versions[0]
-  return cachedVersion
+// the whole site shares one request, so every page gets the same answer
+export function getLatestVersion() {
+  if (!versionRequest) {
+    versionRequest = getJson(BASE + '/api/versions.json').then((versions) => versions[0])
+    // if it fails, the next call asks again
+    versionRequest.catch(() => {
+      versionRequest = null
+    })
+  }
+  return versionRequest
 }
 
 async function getData(file) {
