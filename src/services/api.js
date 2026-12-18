@@ -30,7 +30,10 @@ export async function getChampions() {
 
 export async function getChampion(id) {
   const json = await getData(`champion/${id}.json`)
-  return json.data[id]
+  const champ = json.data[id]
+  // chromas are only color versions of a skin and riot has no pictures for them
+  champ.skins = champ.skins.filter((skin) => skin.parentSkin === undefined)
+  return champ
 }
 
 export async function getItems() {
@@ -64,11 +67,14 @@ export const sound = {
   voice: (key) => `${CDRAGON}/champion-choose-vo/${key}.ogg`,
 }
 
+// riot saves fiddlesticks pictures as "FiddleSticks", some skins are missing with the normal name
+const artName = (id) => (id === 'Fiddlesticks' ? 'FiddleSticks' : id)
+
 // image helpers
 export const img = {
   champIcon: (v, file) => `${BASE}/cdn/${v}/img/champion/${file}`,
-  splash: (id, num = 0) => `${BASE}/cdn/img/champion/splash/${id}_${num}.jpg`,
-  loading: (id, num = 0) => `${BASE}/cdn/img/champion/loading/${id}_${num}.jpg`,
+  splash: (id, num = 0) => `${BASE}/cdn/img/champion/splash/${artName(id)}_${num}.jpg`,
+  loading: (id, num = 0) => `${BASE}/cdn/img/champion/loading/${artName(id)}_${num}.jpg`,
   item: (v, file) => `${BASE}/cdn/${v}/img/item/${file}`,
   spell: (v, file) => `${BASE}/cdn/${v}/img/spell/${file}`,
   passive: (v, file) => `${BASE}/cdn/${v}/img/passive/${file}`,
